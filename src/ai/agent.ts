@@ -6,18 +6,18 @@ import {
   setTracingDisabled,
 } from "@openai/agents";
 import { aiConfig } from "@/ai/config";
-import { getGeminiClient } from "@/ai/gemini";
+import { getAiClient } from "@/ai/openrouter";
 import { portfolioAssistantInstructions } from "@/ai/instructions";
 import { searchPortfolio } from "@/ai/tools";
 
 let providerReady = false;
 
 function configureModelProvider() {
-  const openAIClient = getGeminiClient();
+  const openAIClient = getAiClient();
 
   if (providerReady) return;
 
-  // Gemini via its OpenAI-compatible Chat Completions endpoint.
+  // OpenRouter via its OpenAI-compatible Chat Completions endpoint.
   setDefaultModelProvider(
     new OpenAIProvider({
       openAIClient,
@@ -40,7 +40,8 @@ export function createPortfolioAssistant() {
     instructions: portfolioAssistantInstructions,
     tools: [searchPortfolio],
     modelSettings: {
-      reasoning: { effort: aiConfig.reasoningEffort },
+      // OpenRouter's fallback list, sent in the request body.
+      providerData: { models: [aiConfig.modelName, ...aiConfig.fallbackModels] },
     },
   });
 }

@@ -13,7 +13,7 @@ export async function GET() {
     embeddingModel: aiConfig.embeddingModel,
     qdrantCollection: aiConfig.qdrantCollection,
     configured: {
-      geminiApiKey: Boolean(aiConfig.geminiApiKey),
+      openRouterApiKey: Boolean(aiConfig.openRouterApiKey),
       qdrantUrl: Boolean(aiConfig.qdrantUrl),
       qdrantApiKey: Boolean(aiConfig.qdrantApiKey),
     },

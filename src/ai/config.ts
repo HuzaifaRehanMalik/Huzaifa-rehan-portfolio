@@ -1,16 +1,20 @@
 export const aiConfig = {
-  geminiApiKey: process.env.GEMINI_API_KEY ?? "",
-  geminiBaseUrl:
-    process.env.GEMINI_BASE_URL ??
-    "https://generativelanguage.googleapis.com/v1beta/openai/",
-  modelName: process.env.GEMINI_MODEL ?? "gemini-3.5-flash",
-  embeddingModel: process.env.EMBEDDING_MODEL ?? "gemini-embedding-2",
-  // Lower thinking effort keeps replies inside the serverless time limit.
-  reasoningEffort: (process.env.GEMINI_REASONING_EFFORT ?? "low") as
-    | "minimal"
-    | "low"
-    | "medium"
-    | "high",
+  openRouterApiKey: process.env.OPENROUTER_API_KEY ?? "",
+  openRouterBaseUrl:
+    process.env.OPENROUTER_BASE_URL ?? "https://openrouter.ai/api/v1",
+  // Free models must support tool calling, or the agent can't search the portfolio.
+  modelName:
+    process.env.OPENROUTER_MODEL ?? "nvidia/nemotron-3.5-lightning:free",
+  // Free models are often rate-limited; OpenRouter tries these in order when the main one fails.
+  fallbackModels: (
+    process.env.OPENROUTER_FALLBACK_MODELS ??
+    "nvidia/nemotron-3.5-super-vl:free,recursive/flint-v1.1:free"
+  )
+    .split(",")
+    .map((model) => model.trim())
+    .filter(Boolean),
+  embeddingModel:
+    process.env.EMBEDDING_MODEL ?? "nvidia/nemotron-3.5-embed-1b:free",
   qdrantUrl: process.env.QDRANT_URL ?? "http://localhost:6333",
   qdrantApiKey: process.env.QDRANT_API_KEY,
   qdrantCollection:
@@ -21,7 +25,7 @@ export const aiConfig = {
 export function assertAiConfig() {
   const missing = [];
 
-  if (!aiConfig.geminiApiKey) missing.push("GEMINI_API_KEY");
+  if (!aiConfig.openRouterApiKey) missing.push("OPENROUTER_API_KEY");
   if (!aiConfig.qdrantUrl) missing.push("QDRANT_URL");
 
   if (missing.length > 0) {

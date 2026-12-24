@@ -2,7 +2,7 @@ import { Readable } from "node:stream";
 import { streamPortfolioAssistantResponse } from "@/ai/agent";
 
 export const runtime = "nodejs";
-// Agent replies need two Gemini calls plus retrieval; the old 10s default cut them off.
+// Agent replies need two model calls plus retrieval; the old 10s default cut them off.
 export const maxDuration = 60;
 
 // Stop slightly before Vercel's hard limit so the client gets an error it can show.

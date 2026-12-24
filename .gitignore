@@ -38,3 +38,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local tooling, not needed to run the app
+/.claude/
+/CLAUDE.md
+/AGENTS.md
+*.log

@@ -1,11 +1,11 @@
 import { aiConfig } from "@/ai/config";
-import { getGeminiClient } from "@/ai/gemini";
+import { getAiClient } from "@/ai/openrouter";
 
-// Gemini's embeddings endpoint accepts at most 100 inputs per request.
+// Keep embedding requests to at most 100 inputs each.
 const maxBatchSize = 100;
 
 export async function embedText(input: string): Promise<number[]> {
-  const response = await getGeminiClient().embeddings.create({
+  const response = await getAiClient().embeddings.create({
     model: aiConfig.embeddingModel,
     input,
   });
@@ -23,7 +23,7 @@ export async function embedTexts(inputs: string[]): Promise<number[][]> {
   const embeddings: number[][] = [];
 
   for (let start = 0; start < inputs.length; start += maxBatchSize) {
-    const response = await getGeminiClient().embeddings.create({
+    const response = await getAiClient().embeddings.create({
       model: aiConfig.embeddingModel,
       input: inputs.slice(start, start + maxBatchSize),
     });

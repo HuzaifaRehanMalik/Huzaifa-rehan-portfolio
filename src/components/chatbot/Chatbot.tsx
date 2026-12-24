@@ -186,7 +186,7 @@ export default function Chatbot() {
                     className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
                   >
                     <div
-                      className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-6 ${
+                      className={`min-w-0 max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-6 [overflow-wrap:anywhere] ${
                         message.role === "user"
                           ? "bg-accent text-accent-ink"
                           : "bg-surface-raised text-text"
@@ -219,6 +219,11 @@ export default function Chatbot() {
                               <pre className="my-3 overflow-x-auto rounded-xl border border-border bg-bg p-3 font-mono text-xs">
                                 {children}
                               </pre>
+                            ),
+                            table: ({ children }) => (
+                              <div className="my-2 overflow-x-auto">
+                                <table className="w-full text-xs">{children}</table>
+                              </div>
                             ),
                           }}
                         >

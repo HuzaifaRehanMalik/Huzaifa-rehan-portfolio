@@ -18,16 +18,17 @@ Next.js portfolio with an embedded production-ready RAG assistant. The chatbot r
 
 - Node.js 22 or newer
 - Qdrant Cloud or a local Qdrant instance
-- A Google Gemini API key (used for both chat and embeddings)
+- An OpenRouter API key (used for both chat and embeddings; the default models are free)
 
 ## Environment Variables
 
 Create `.env.local`:
 
 ```bash
-GEMINI_API_KEY=
-GEMINI_MODEL=gemini-3.5-flash
-EMBEDDING_MODEL=gemini-embedding-2
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=nvidia/nemotron-3.5-lightning:free
+OPENROUTER_FALLBACK_MODELS=nvidia/nemotron-3.5-super-vl:free,recursive/flint-v1.1:free
+EMBEDDING_MODEL=nvidia/nemotron-3.5-embed-1b:free
 QDRANT_URL=http://localhost:6333
 QDRANT_API_KEY=
 QDRANT_COLLECTION=portfolio_knowledge_base
@@ -35,7 +36,7 @@ RETRIEVAL_LIMIT=6
 INGEST_SECRET=
 ```
 
-The OpenAI Agents SDK is the agent framework; both the agent model and embeddings run on Gemini through its OpenAI-compatible endpoint (`GEMINI_BASE_URL` overrides the default `https://generativelanguage.googleapis.com/v1beta/openai/`). No OpenAI key is needed. Changing `EMBEDDING_MODEL` to one with a different vector size makes the next ingestion recreate the Qdrant collection.
+The OpenAI Agents SDK is the agent framework; both the agent model and embeddings run on OpenRouter through its OpenAI-compatible API (`OPENROUTER_BASE_URL` overrides the default `https://openrouter.ai/api/v1`). No OpenAI key is needed. `OPENROUTER_MODEL` must support tool calling. Free (`:free`) models are rate-limited (a free account gets 50 free-model requests a day), so OpenRouter falls back to `OPENROUTER_FALLBACK_MODELS` in order when the main model fails. Changing `EMBEDDING_MODEL` to one with a different vector size makes the next ingestion recreate the Qdrant collection.
 
 ## Running Locally
 
@@ -78,8 +79,8 @@ The route reads the current portfolio source data, regenerates embeddings, recre
 
 ## Troubleshooting
 
-- Missing API key: check `GEMINI_API_KEY`.
-- Provider errors (404): Google retires older models; confirm `GEMINI_MODEL` and `EMBEDDING_MODEL` are still served.
+- Missing API key: check `OPENROUTER_API_KEY`.
+- Provider errors (404 or 429): free OpenRouter models get retired or rate-limited; confirm `OPENROUTER_MODEL` and `EMBEDDING_MODEL` are still listed at openrouter.ai/models.
 - Empty or weak answers: run `POST /api/ingest` after content changes.
 - Qdrant failures: verify `QDRANT_URL`, `QDRANT_API_KEY`, and collection permissions.
 - Runtime errors from the Agents SDK: confirm Node.js 22+ locally and in Vercel.

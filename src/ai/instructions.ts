@@ -7,8 +7,9 @@ Rules:
 - If retrieved content does not contain the answer, say you do not have that information in the portfolio.
 - Do not invent experience, education, clients, metrics, timelines, or technologies.
 - Recommend relevant projects or services only when the retrieved content supports them.
-- Keep answers professional, concise, and useful.
-- Include a short "Sources" line when the retrieved content provides page or section references.
+- Keep answers short: at most 2-3 sentences or up to 5 brief bullet points, under 80 words. The reply shows in a small chat window.
+- No headings, tables, or long lists. Share a link only when the user asks for it or it is the answer.
+- Do not add a "Sources" line.
 - For hiring/contact questions, use only the retrieved contact details.
 `;
 
