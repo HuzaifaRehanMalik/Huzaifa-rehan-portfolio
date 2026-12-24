@@ -24,6 +24,7 @@ export const profile = {
   heroDescription: "I build AI-powered web apps that work in production. From Python-driven RAG pipelines and multi-agent systems to full-stack Next.js products.",
   image: "/mypic.jpg",
   imageAlt: "Portrait of Huzaifa Rehan",
+  cv: "/cv.pdf",
 } as const;
 
 export const skillsContent = {

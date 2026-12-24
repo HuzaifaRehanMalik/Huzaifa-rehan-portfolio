@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${siteUrl}${profile.image}`],
     },
     {
-      url: `${siteUrl}/cv.pdf`,
+      url: `${siteUrl}${profile.cv}`,
       lastModified: siteLastModified,
       changeFrequency: "yearly",
       priority: 0.6,
