@@ -148,23 +148,14 @@ export const projects: Project[] = [
     techStack: ["Next.js", "React.js", "Tailwind CSS", "TypeScript", "Prisma", "PostgreSQL"],
   },
   {
-    title: "Physical AI & Humanoid Robotics Textbook",
+    title: "Furniro: Furniture marketplace",
     description:
-      "A comprehensive guide to Physical AI and Humanoid Robotics, covering intelligent perception, autonomous decision-making, robot control, and real-world applications of embodied AI systems.",
-    image: "/My_ai_Book.png",
-    url: "https://book-humanoid-robotics-hackathon-we.vercel.app/",
-    repo: "https://github.com/HuzaifaRehanMalik/Book-Humanoid-Robotics-hackathon",
+      "A full-stack furniture store where anyone can browse, search, and fill a cart, then sign in to check out. Includes customer accounts, password reset by email, and product and order management in Sanity Studio.",
+    image: "/p-4.png",
+    url: "https://marketplace-builder-hackathon-omega.vercel.app/",
+    repo: "https://github.com/HuzaifaRehanMalik/Marketplace_Builder_Hackathon",
     featured: true,
-    techStack: [
-      "React.js",
-      "Docusaurus",
-      "FastAPI",
-      "Python",
-      "RAG",
-      "OpenAI Agents SDK",
-      "Neon PostgreSQL",
-      "Qdrant",
-    ],
+    techStack: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Sanity", "Resend"],
   },
   {
     title: "Dynamic Resume Builder",
@@ -185,13 +176,22 @@ export const projects: Project[] = [
     techStack: ["Next.js", "Tailwind CSS", "React.js"],
   },
   {
-    title: "Full-featured E-commerce Store",
+    title: "Physical AI & Humanoid Robotics Textbook",
     description:
-      "A complete e-commerce solution with product pages, a shopping cart, and user authentication built with modern web technologies.",
-    image: "/p-4.png",
-    url: "https://marketplace-builder-hackathon-omega.vercel.app/",
-    repo: "https://github.com/HuzaifaRehanMalik/Marketplace_Builder_Hackathon",
-    techStack: ["Next.js", "Tailwind CSS", "React.js"],
+      "A comprehensive guide to Physical AI and Humanoid Robotics, covering intelligent perception, autonomous decision-making, robot control, and real-world applications of embodied AI systems.",
+    image: "/My_ai_Book.png",
+    url: "https://book-humanoid-robotics-hackathon-we.vercel.app/",
+    repo: "https://github.com/HuzaifaRehanMalik/Book-Humanoid-Robotics-hackathon",
+    techStack: [
+      "React.js",
+      "Docusaurus",
+      "FastAPI",
+      "Python",
+      "RAG",
+      "OpenAI Agents SDK",
+      "Neon PostgreSQL",
+      "Qdrant",
+    ],
   },
 ];
 

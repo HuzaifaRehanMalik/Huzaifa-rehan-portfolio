@@ -4,7 +4,7 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 
 // Bump by hand when content changes; a fresh date on every deploy teaches Google to ignore it.
-export const siteLastModified = "2026-11-07";
+export const siteLastModified = "2026-12-26";
 
 export const siteTitle = "Huzaifa Rehan | Full-Stack AI Engineer & Next.js Developer";
 
